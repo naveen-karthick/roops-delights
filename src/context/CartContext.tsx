@@ -15,6 +15,10 @@ interface CartContextValue {
   items: CartItem[];
   itemCount: number;
   subtotal: number;
+  isOpen: boolean;
+  openCart: () => void;
+  closeCart: () => void;
+  toggleCart: () => void;
   addItem: (productId: string, quantity?: number, giftNote?: string) => void;
   removeItem: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
@@ -29,6 +33,7 @@ const CART_KEY = "roops_delights_cart";
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [hydrated, setHydrated] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -44,6 +49,23 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (!hydrated) return;
     localStorage.setItem(CART_KEY, JSON.stringify(items));
   }, [items, hydrated]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isOpen]);
+
+  const openCart = useCallback(() => setIsOpen(true), []);
+  const closeCart = useCallback(() => setIsOpen(false), []);
+  const toggleCart = useCallback(() => setIsOpen((prev) => !prev), []);
 
   const addItem = useCallback(
     (productId: string, quantity = 1, giftNote?: string) => {
@@ -62,6 +84,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         }
         return [...prev, { productId, quantity, giftNote }];
       });
+      setIsOpen(true);
     },
     []
   );
@@ -103,6 +126,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       items,
       itemCount,
       subtotal,
+      isOpen,
+      openCart,
+      closeCart,
+      toggleCart,
       addItem,
       removeItem,
       updateQuantity,
@@ -113,6 +140,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       items,
       itemCount,
       subtotal,
+      isOpen,
+      openCart,
+      closeCart,
+      toggleCart,
       addItem,
       removeItem,
       updateQuantity,

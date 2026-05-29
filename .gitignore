@@ -40,3 +40,5 @@ next-env.d.ts
 
 # runtime order data (local dev writes)
 /data/orders.runtime.json
+
+.vercel

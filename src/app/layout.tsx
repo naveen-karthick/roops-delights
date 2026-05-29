@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Great_Vibes, Hanken_Grotesk, Literata } from "next/font/google";
 import { CartProvider } from "@/context/CartContext";
 import { Header, BottomNav } from "@/components/Navigation";
+import { CartDrawer } from "@/components/CartDrawer";
 import "./globals.css";
 
 const literata = Literata({
@@ -49,6 +50,7 @@ export default function RootLayout({
           <Header />
           <main className="pt-16 md:pt-20 pb-24 md:pb-8 min-h-screen">{children}</main>
           <BottomNav />
+          <CartDrawer />
         </CartProvider>
       </body>
     </html>

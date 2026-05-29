@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  /* Roops Delights navy from logo */
+  --color-navy: #153e90;
+  --color-navy-dark: #001f3f;
+  --color-navy-light: #476083;
+
+  --color-surface: #f9f9f9;
+  --color-surface-dim: #dadada;
+  --color-surface-container-low: #f3f3f4;
+  --color-surface-container: #eeeeee;
+  --color-surface-container-high: #e8e8e8;
+  --color-surface-container-highest: #e2e2e2;
+  --color-surface-container-lowest: #ffffff;
+
+  --color-on-surface: #1a1c1c;
+  --color-on-surface-variant: #43474e;
+  --color-outline: #74777f;
+  --color-outline-variant: #c4c6cf;
+
+  --color-primary: #153e90;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #001f3f;
+  --color-on-primary-container: #6f88ad;
+  --color-primary-fixed: #d4e3ff;
+
+  --color-secondary: #595f63;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #dbe0e5;
+
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+
+  --color-background: #f9f9f9;
+
+  --font-headline: var(--font-literata), Georgia, serif;
+  --font-body: var(--font-hanken), system-ui, sans-serif;
+  --font-script: var(--font-great-vibes), cursive;
+
+  --spacing-margin-mobile: 16px;
+  --spacing-margin-desktop: 64px;
+  --spacing-max-width: 1280px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-on-surface antialiased;
+    font-family: var(--font-body);
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-primary) 20%, transparent);
+  }
+}
+
+@layer utilities {
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .font-headline-xl {
+    font-family: var(--font-headline);
+    font-size: 2.5rem;
+    line-height: 3rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .font-headline-lg {
+    font-family: var(--font-headline);
+    font-size: 2rem;
+    line-height: 2.5rem;
+    font-weight: 600;
+  }
+
+  .font-headline-md {
+    font-family: var(--font-headline);
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 600;
+  }
+
+  .font-headline-sm {
+    font-family: var(--font-headline);
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-weight: 600;
+  }
+
+  .font-label-lg {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .font-label-md {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    line-height: 0.875rem;
+    font-weight: 500;
+  }
+
+  .font-body-md {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .font-body-sm {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .font-script {
+    font-family: var(--font-script);
+  }
+
+  .px-margin-mobile {
+    padding-left: var(--spacing-margin-mobile);
+    padding-right: var(--spacing-margin-mobile);
+  }
+
+  @media (min-width: 768px) {
+    .px-margin-mobile {
+      padding-left: var(--spacing-margin-desktop);
+      padding-right: var(--spacing-margin-desktop);
+    }
+  }
+
+  .max-content {
+    max-width: var(--spacing-max-width);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .card-zoom:hover img {
+    transform: scale(1.05);
+  }
+
+  .clay-card {
+    background: #ffffff;
+    border: 1px solid color-mix(in srgb, var(--color-navy-dark) 10%, transparent);
+  }
+}

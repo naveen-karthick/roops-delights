@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About the Baker | Hearth &amp; Harvest</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400..700;1,400..700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#476083",
+                    "primary-fixed": "#d4e3ff",
+                    "surface-container-low": "#f3f3f4",
+                    "background": "#f9f9f9",
+                    "secondary": "#595f63",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#bcc8d4",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#42474c",
+                    "surface-dim": "#dadada",
+                    "on-tertiary-fixed": "#111d26",
+                    "on-tertiary-container": "#7c8893",
+                    "on-primary-fixed-variant": "#2f486a",
+                    "surface": "#f9f9f9",
+                    "primary-container": "#001f3f",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#eeeeee",
+                    "on-background": "#1a1c1c",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed": "#001c3a",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#afc8f0",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#152029",
+                    "outline-variant": "#c4c6cf",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#6f88ad",
+                    "surface-container-high": "#e8e8e8",
+                    "on-tertiary-fixed-variant": "#3d4852",
+                    "on-secondary-container": "#5e6368",
+                    "on-secondary-fixed": "#171c20",
+                    "inverse-on-surface": "#f0f1f1",
+                    "surface-variant": "#e2e2e2",
+                    "tertiary-fixed": "#d8e4f0",
+                    "on-surface-variant": "#43474e",
+                    "secondary-container": "#dbe0e5",
+                    "outline": "#74777f",
+                    "secondary-fixed": "#dee3e8",
+                    "secondary-fixed-dim": "#c2c7cc",
+                    "inverse-surface": "#2f3131",
+                    "tertiary": "#00070e",
+                    "surface-container-highest": "#e2e2e2",
+                    "primary": "#000613",
+                    "surface-bright": "#f9f9f9",
+                    "inverse-primary": "#afc8f0",
+                    "on-surface": "#1a1c1c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "max-width": "1280px",
+                    "base": "8px",
+                    "margin-mobile": "16px",
+                    "md": "24px",
+                    "xs": "4px",
+                    "gutter": "24px",
+                    "xl": "80px",
+                    "lg": "48px",
+                    "sm": "12px",
+                    "margin-desktop": "64px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-lg": ["Literata"],
+                    "label-md": ["Hanken Grotesk"],
+                    "headline-sm": ["Literata"],
+                    "headline-lg-mobile": ["Literata"],
+                    "headline-md": ["Literata"],
+                    "headline-xl": ["Literata"],
+                    "label-lg": ["Hanken Grotesk"],
+                    "body-sm": ["Hanken Grotesk"],
+                    "body-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-lg": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .grain-texture {
+            background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+            opacity: 0.03;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant/30 shadow-sm flex justify-between items-center px-margin-mobile py-4">
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined">menu</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary">Hearth &amp; Harvest</h1>
+<div class="flex items-center text-primary">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 px-margin-mobile flex flex-col gap-lg">
+<!-- Hero Section: Baker Sarah -->
+<section class="flex flex-col gap-md">
+<div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden shadow-sm">
+<img alt="Baker Sarah" class="w-full h-full object-cover" data-alt="A warm and cinematic portrait of Baker Sarah, a woman in her 30s with a kind smile, wearing a flour-dusted linen apron in a sun-drenched rustic kitchen. The morning light spills across a wooden table, highlighting textures of stone walls and copper pots in the background. The aesthetic is tactile minimalism with a soft, organic color palette of creams and cinnamon browns, evoking a feeling of comfort and slow living." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsqzA1QaB9g0PEFIbF_glsor6Ri_ZzWZIpurRtVy_kLt3gochI-SR2LdYTJekIqBNsaRleDw80Ka1zJXx2zpYW2fd46Em3-zRaBbK_T49ZPBGrFVJxLKD9tuZsENPElY4DZBhnE5PdRA69aijmAemmeNr_Dt5nSLUlCJJ3HIk2BJ4iVoY7qYCSSlKPp3j7MKy3NqThyb1ae7BVGYaqV0rNmVZzwh-kzK802TG75Pu5LdjZZbBu3eEd8fnTQQ9tHXMy6KH4dS5J-uw"/>
+</div>
+<div class="text-center flex flex-col gap-xs">
+<h2 class="font-headline-xl text-headline-xl text-primary">Baker Sarah</h2>
+<p class="font-label-lg text-label-lg text-secondary tracking-widest uppercase">The Soul of the Hearth</p>
+</div>
+</section>
+<!-- Narrative Section -->
+<section class="bg-surface-container-low p-md rounded-xl border border-outline-variant/30 flex flex-col gap-md">
+<div class="flex justify-center">
+<span class="material-symbols-outlined text-primary/30" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface-variant leading-relaxed text-center italic">
+                "I believe that bread is more than just food; it's a conversation between the earth and the hand."
+            </p>
+<div class="font-body-md text-body-md text-on-surface leading-relaxed space-y-4">
+<p>
+                    My journey started in my grandmother's kitchen, where the smell of rising dough was the soundtrack to my childhood. I learned that patience is the most important ingredient in any bake.
+                </p>
+<p>
+                    At Hearth &amp; Harvest, we honor the ancient rhythms of sourdough. Every loaf is hand-shaped and fermented for 24 hours using locally milled, stone-ground flour from our neighboring heritage farms.
+                </p>
+</div>
+</section>
+<!-- Artisanal Process: Bento Style -->
+<section class="flex flex-col gap-md">
+<h3 class="font-headline-md text-headline-md text-primary text-center">The Ritual of the Bake</h3>
+<div class="grid grid-cols-2 gap-sm">
+<div class="aspect-square rounded-xl overflow-hidden col-span-2">
+<img alt="Flour Dusting" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="A close-up, high-detail shot of fine white flour being dusted over a dark wooden surface. The lighting is low-key and dramatic, catching individual particles of flour in the air. The scene is set in an artisanal bakery with soft beige and cinnamon brown tones, emphasizing the tactile and human-centered craft of bread making." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVpsOw_grY2kTT8kDfbrneVN8IRHmbIdyAQLABHh1Co-r3MpUPZFaMV72o5Ng1OrtFp-ajkMV7fipPPOWkd4yiBVVT5mLW7SGYOPqX_c1XqUm0tlZrJ39QxEE7ezSDTuKy1Xyofcb-ctpwaBLPdMtqFoRbhGfIbjSzv61UIC8xn0pzFlgCwCkAH6ynF417QJkGp6Itqk6Lb9LknOzLiNF2Bij4Hfa_IanntmD82MrZRKVdP0-DHjGF2xl2fJtwl8JepoFJcLDjkNs"/>
+</div>
+<div class="aspect-[3/4] rounded-xl overflow-hidden">
+<img alt="Dough Rising" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="A side view of a smooth, elastic boule of sourdough bread dough resting in a traditional woven banneton proofing basket. The dough is lightly dusted with flour, showing its organic shape and texture. Soft morning sunlight highlights the curves of the dough, creating a peaceful and appetizing kitchen-table aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1oTbC9ducH3UoN6I2WwJd4zqyoa7ljP8y5d1aHslf8vRitDLL1X0byA8rpDYMMBJie1Y-lK8T57gYU_YlaYqjq5NKyPz86iN7pSSwl3gYJRAHVzmh_Z6Rh35OJR0aPN_C96d0MGXp3GZluzKUr7WActo5J0L5JY8PWRB9ZLj30GG5Svm_zqydFoZpnPe4ccPpqenw5cOPGMM-ywV5hkVFiaRFf_Tjmj0gWhej8M23tE_k1EF-ipamVpe1v1ZI19ZFxZPF7STZyw0"/>
+</div>
+<div class="aspect-[3/4] rounded-xl overflow-hidden">
+<img alt="Finished Loaf" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="A rustic, freshly baked sourdough loaf with a perfectly blistered, deep golden-brown crust. The bread is sitting on a cooling rack with a dusting of flour on the crust. The setting is a warm kitchen with natural textures of linen and wood, creating a sensory experience of warmth and authenticity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVjUOFAnYIoUGzbpp8BYR8DjDAyaZIx706sVgS2E711mERSEAPS6pBVAST5jNljWpR_QeHW2fvywjtnYPjwFlYnPacEQERQ4VWdF3rYjjaBJcHv1h_ikyCX5h5p2QQ-UPhVF_IR0mFcFkr2x-gj3-tn6yJkk3SknkqHZcRyHbzKwOg5S-mZKa6SFTgS7v3-xBUswXCNlsuc_TyydPCJoiKwvhW6qG8LguEmTzfG6vivyWL6Q9_hkb1CHDkawsxgGuvJcYmDnin7k0"/>
+</div>
+</div>
+</section>
+<!-- Social Section -->
+<section class="flex flex-col items-center gap-md py-lg border-t border-outline-variant/30">
+<h4 class="font-label-lg text-label-lg text-secondary tracking-widest uppercase text-center">Follow my bake</h4>
+<div class="flex gap-md">
+<a class="w-12 h-12 rounded-full border border-outline flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95" href="#">
+<span class="material-symbols-outlined">photo_camera</span>
+</a>
+<a class="w-12 h-12 rounded-full border border-outline flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95" href="#">
+<span class="material-symbols-outlined">play_circle</span>
+</a>
+<a class="w-12 h-12 rounded-full border border-outline flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95" href="#">
+<span class="material-symbols-outlined">mail</span>
+</a>
+</div>
+<button class="mt-4 px-8 py-3 bg-primary text-on-primary rounded-full font-label-lg text-label-lg active:scale-95 transition-transform shadow-sm">
+                Read the Flour Journal
+            </button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container-high border-t border-outline-variant/30 shadow-[0_-4px_10px_rgba(0,0,0,0.02)] flex justify-around items-center px-4 pb-6 pt-2 rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="font-label-md text-label-md">Menu</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-label-md text-label-md">Cart</span>
+</div>
+<!-- ACTIVE TAB: Baker -->
+<div class="flex flex-col items-center justify-center text-primary bg-primary-fixed/40 rounded-full px-4 py-1 active:scale-90 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person_celebrate</span>
+<span class="font-label-md text-label-md">Baker</span>
+</div>
+</nav>
+<!-- Texture Overlay -->
+<div class="fixed inset-0 pointer-events-none grain-texture z-[100]"></div>
+<script>
+        // Micro-interaction for images
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('click', () => {
+                img.classList.add('scale-95');
+                setTimeout(() => img.classList.remove('scale-95'), 150);
+            });
+        });
+
+        // Simple scroll behavior for header elevation
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+                header.classList.add('bg-surface/95');
+                header.classList.add('backdrop-blur-sm');
+            } else {
+                header.classList.remove('shadow-md');
+                header.classList.remove('bg-surface/95');
+                header.classList.remove('backdrop-blur-sm');
+            }
+        });
+    </script>
+</body></html>

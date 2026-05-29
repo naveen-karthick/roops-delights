@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=Literata:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .card-zoom:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#476083",
+                        "primary-fixed": "#d4e3ff",
+                        "surface-container-low": "#f3f3f4",
+                        "background": "#f9f9f9",
+                        "secondary": "#595f63",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#bcc8d4",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#42474c",
+                        "surface-dim": "#dadada",
+                        "on-tertiary-fixed": "#111d26",
+                        "on-tertiary-container": "#7c8893",
+                        "on-primary-fixed-variant": "#2f486a",
+                        "surface": "#f9f9f9",
+                        "primary-container": "#001f3f",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eeeeee",
+                        "on-background": "#1a1c1c",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#001c3a",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#afc8f0",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#152029",
+                        "outline-variant": "#c4c6cf",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#6f88ad",
+                        "surface-container-high": "#e8e8e8",
+                        "on-tertiary-fixed-variant": "#3d4852",
+                        "on-secondary-container": "#5e6368",
+                        "on-secondary-fixed": "#171c20",
+                        "inverse-on-surface": "#f0f1f1",
+                        "surface-variant": "#e2e2e2",
+                        "tertiary-fixed": "#d8e4f0",
+                        "on-surface-variant": "#43474e",
+                        "secondary-container": "#dbe0e5",
+                        "outline": "#74777f",
+                        "secondary-fixed": "#dee3e8",
+                        "secondary-fixed-dim": "#c2c7cc",
+                        "inverse-surface": "#2f3131",
+                        "tertiary": "#00070e",
+                        "surface-container-highest": "#e2e2e2",
+                        "primary": "#000613",
+                        "surface-bright": "#f9f9f9",
+                        "inverse-primary": "#afc8f0",
+                        "on-surface": "#1a1c1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "max-width": "1280px",
+                        "base": "8px",
+                        "margin-mobile": "16px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "xl": "80px",
+                        "lg": "48px",
+                        "sm": "12px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-lg": ["Literata"],
+                        "label-md": ["Hanken Grotesk"],
+                        "headline-sm": ["Literata"],
+                        "headline-lg-mobile": ["Literata"],
+                        "headline-md": ["Literata"],
+                        "headline-xl": ["Literata"],
+                        "label-lg": ["Hanken Grotesk"],
+                        "body-sm": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-lg": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary/20">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline/10 shadow-sm flex justify-between items-center px-margin-mobile py-4">
+<button class="active:scale-95 transition-transform duration-150 text-primary">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-lg text-[24px] text-primary">Hearth &amp; Harvest</h1>
+<button class="active:scale-95 transition-transform duration-150 text-primary">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+</button>
+</header>
+<main class="pt-24 pb-32 px-margin-mobile">
+<!-- Hero Search & Filter -->
+<section class="mb-lg">
+<div class="relative mb-md">
+<input class="w-full bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 py-3 px-10 rounded-lg text-on-surface font-body-md placeholder:text-on-surface-variant/50" placeholder="Search our bakery..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant/60" data-icon="search">search</span>
+</div>
+<div class="flex gap-sm overflow-x-auto hide-scrollbar pb-2">
+<button class="px-4 py-2 bg-primary text-on-primary rounded-full font-label-lg whitespace-nowrap">All Items</button>
+<button class="px-4 py-2 bg-surface-container text-on-surface-variant border border-outline-variant rounded-full font-label-lg whitespace-nowrap flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="eco">eco</span> Gluten-Free
+            </button>
+<button class="px-4 py-2 bg-surface-container text-on-surface-variant border border-outline-variant rounded-full font-label-lg whitespace-nowrap flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="potted_plant">potted_plant</span> Vegan
+            </button>
+<button class="px-4 py-2 bg-surface-container text-on-surface-variant border border-outline-variant rounded-full font-label-lg whitespace-nowrap">Seasonal</button>
+</div>
+</section>
+<!-- Category: Pastries -->
+<section class="mb-lg">
+<div class="flex items-baseline justify-between mb-sm">
+<h2 class="font-headline-md text-primary">Pastries</h2>
+<span class="font-label-lg text-on-surface-variant/60 uppercase tracking-widest text-[10px]">Hand-Laminated</span>
+</div>
+<div class="grid grid-cols-1 gap-md">
+<!-- Card Item -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden card-zoom transition-all duration-300 border border-outline-variant/30 shadow-sm">
+<div class="h-48 overflow-hidden relative">
+<img alt="Artisanal Croissant" class="w-full h-full object-cover transition-transform duration-500" data-alt="A macro photograph of a golden, flaky artisanal croissant resting on a rustic wooden table scattered with light flour dust. Warm morning sunlight streams from a side window, creating deep textures and soft, cinnamon-toned shadows. The style is tactile minimalism, emphasizing the buttery layers and handcrafted quality of the pastry in a cozy kitchen setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAs2Hc2gSsW__JZ2O5p4e3bcXuOm53G8k94iI4ASAxhjIOZ3FPpCwpwISqcMhkchOSm3II_HTLj4d1rKwRrLFv-XUGmBduchIgKu0Iv8YWGUaKkyCsrqau66VRgVGt0DOzPZIKlGL-GcKf-T92oJ-boQ6tcO3YRKOwA7AxvSSm95VWcZeYNxdyo8VwQcxrAkojpSVncNtTrF1TtK0cYWpAcBYnlxTZvBGVzyfpufgUyi0eQ_OG3kO2wItsa3uhGem47JvX9-CDvzAE"/>
+<div class="absolute top-3 right-3 bg-secondary/90 text-on-secondary font-label-lg px-2 py-1 rounded-full backdrop-blur-sm text-[10px]">Vegan</div>
+</div>
+<div class="p-4 flex flex-col items-center text-center">
+<h3 class="font-headline-sm text-primary mb-1">Morning Sourdough Croissant</h3>
+<p class="font-body-md text-on-surface-variant mb-3">48-hour fermented, rich in plant-based butter layers.</p>
+<div class="w-full flex items-center justify-between mt-auto">
+<span class="font-headline-sm text-primary">$5.50</span>
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md active:bg-primary-container transition-all" onclick="this.classList.add('scale-90'); setTimeout(() =&gt; this.classList.remove('scale-90'), 150)">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden card-zoom transition-all duration-300 border border-outline-variant/30 shadow-sm">
+<div class="h-48 overflow-hidden relative">
+<img alt="Pain au Chocolat" class="w-full h-full object-cover transition-transform duration-500" data-alt="A close-up shot of a Pain au Chocolat with two distinct dark chocolate bars peeking through the ends of crispy, toasted dough. The scene is set on a neutral linen cloth with soft, warm lighting that highlights the glossy finish of the pastry. The aesthetic is clean and artisanal, featuring earthy brown tones and a serene, minimalist kitchen atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRmb_Ry7oQ6IMeEetCtDqU5qbJdE6mo3E6wWgs6p30RpY1KemqvAM9wFHCkGKqpVNsoTRE7_6TBxU6pKccWrgrz2uzwwIhZT_WgXOVQeDrr2aIU0ZOLch7S8PD6jLBCJcbUDipTYYBsBMOV-LU9idBZlhsF2GQB4uA3FV3BfdizD3albqDCXZBHFhb61Cw0zqCpXDF6Fk9TPacBmsUVuimoxuBG94B7faCR18t7pT6_c5aRS3RybXfmb7JjHPFyGkgMAiADWeWd8U"/>
+</div>
+<div class="p-4 flex flex-col items-center text-center">
+<h3 class="font-headline-sm text-primary mb-1">Single-Origin Chocolate Batard</h3>
+<p class="font-body-md text-on-surface-variant mb-3">72% Tanzanian cacao enveloped in golden pastry.</p>
+<div class="w-full flex items-center justify-between mt-auto">
+<span class="font-headline-sm text-primary">$6.25</span>
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md active:scale-90 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Category: Cakes (Asymmetric Layout) -->
+<section class="mb-lg">
+<h2 class="font-headline-md text-primary mb-sm">Signature Cakes</h2>
+<div class="flex flex-col gap-md">
+<div class="grid grid-cols-2 gap-md">
+<div class="bg-surface-container-high rounded-xl p-4 flex flex-col items-center text-center border border-outline-variant/20">
+<div class="w-full aspect-square rounded-lg overflow-hidden mb-3">
+<img alt="Petite Honey Cake" class="w-full h-full object-cover" data-alt="A small, beautifully decorated honey cake topped with dried wildflowers and a drizzle of amber honey. The cake sits on a small ceramic plate atop a weathered stone surface. Soft, diffused natural light creates a dreamy, rustic mood with a warm color palette of cream, gold, and soft sage green, reflecting a small-batch bakery aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOlGYA06cxB6IXNgn0mqxffqdcNrmIAOemEF_OmZPoDdl4asTbdP9OEq27Rdo9NEdiNODs7oTLGTJBW2tPpjOLnwBHkIibEeO-9BeTu08eV2KHaCJ-OXr-EySCE5Wf48Q9AJ1kFsTAkGEpeFLvsuTIID1jqNwoY1tPG_WMkbDsDdPd1Ftb1O4vqQ0T_Wt5TCmRwnGNGYj_O7BjhdgPCggO2y9l4Ru-dv3BkGhMEo8bQv21Tcr9XDCqxiKR_REtwWiStWnFctA_x-Y"/>
+</div>
+<h4 class="font-label-lg text-primary">Wildflower Honey</h4>
+<span class="font-label-md text-on-surface-variant/60">$28.00</span>
+</div>
+<div class="bg-surface-container-high rounded-xl p-4 flex flex-col items-center text-center border border-outline-variant/20">
+<div class="w-full aspect-square rounded-lg overflow-hidden mb-3">
+<img alt="Berry Sponge" class="w-full h-full object-cover" data-alt="A slice of airy vanilla sponge cake layered with fresh forest berries and a light dusting of powdered sugar. The lighting is high-key and bright, evoking a fresh morning in a boutique bakery storefront. The background features tactile elements like a linen napkin and a wooden fork, staying true to a minimalist, organic design philosophy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMDqq6mmYDUuMt94nfu4t7P-EORZJZgQ34MQZrzr4gBtMKjtij9ihyGiVhQYgCC8-n9rU2NujFAswBTyMShjSPPBm3K35ot3UlLTy3_CpeDZapWUxwblHTC5jsFFy70olzkLsqZZYfCAnaFPGDoWl7Z5x4BiQW5p1JSgiWWFXbjZMWDNR9kELEzR027FamalVS_9g8KbTLmYJumlFh054NCObV81vueOBDeVCgMJ5h0-MNfOGs1ing-YHT93gaT7TqSABj5oFIhqI"/>
+</div>
+<h4 class="font-label-lg text-primary">Forest Berry</h4>
+<span class="font-label-md text-on-surface-variant/60">$32.00</span>
+</div>
+</div>
+<!-- Large Featured Cake -->
+<div class="bg-surface-container-high rounded-xl overflow-hidden flex flex-row items-center border border-outline-variant/20">
+<div class="w-1/3 h-40">
+<img alt="Carrot Cake" class="w-full h-full object-cover" data-alt="A full artisanal carrot cake with thick swirls of cream cheese frosting, garnished with crushed walnuts and cinnamon. The photo is taken from a low angle on a heavy wooden table, emphasizing the cake's rustic height and texture. The lighting is warm and inviting, using a palette of deep oranges, creams, and earthy browns to evoke comfort and trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtatvAYvS_GQY7i1PS-g7inO_pMEkolM2cQvHnOI7eELhmCHPKfNZvg5Ilo2LhrdQviN05RJU8rxS7suffK76t6OXuMkumti_vj0lUJDLkHM-fOQR_tl-HZ2fOtcj1C3G-kIEN9YqraTkN1qByUXBxBPx38gVnRsposYXDmBo2oOrMGzeWASzUyz-R_OlaG7Cf4VtmyYdNTI3r3kTzoubeVTalD07Jb_IthhrUIvOBU31Mkt2aUELSdrrefaiTs9JR8yB3oJ2vzEs"/>
+</div>
+<div class="w-2/3 p-4">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline-sm text-primary">Heritage Carrot</h3>
+<span class="font-label-md bg-secondary/10 text-secondary px-2 py-0.5 rounded text-[10px]">GF</span>
+</div>
+<p class="font-body-md text-[14px] leading-tight text-on-surface-variant mb-2">Spiced with heirloom cinnamon &amp; walnuts.</p>
+<div class="flex justify-between items-center">
+<span class="font-label-lg text-primary">$45.00</span>
+<button class="text-primary flex items-center gap-1 font-label-lg">
+<span class="material-symbols-outlined text-[20px]" data-icon="add_circle">add_circle</span> Add
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Category: Cookies -->
+<section class="mb-8">
+<h2 class="font-headline-md text-primary mb-sm">Small Batch Cookies</h2>
+<div class="flex gap-md overflow-x-auto hide-scrollbar snap-x">
+<div class="flex-none w-48 bg-surface-container-high rounded-xl p-4 snap-center border border-outline-variant/20">
+<div class="w-full aspect-square rounded-full overflow-hidden mb-3 border-2 border-primary/10">
+<img alt="Sea Salt Cookie" class="w-full h-full object-cover" data-alt="Two thick, soft-baked chocolate chip cookies stacked on a light ceramic surface, with flakes of sea salt clearly visible on top. The mood is cozy and indulgent, with warm, golden-hour light casting soft shadows. The style focuses on material texture and the tactile joy of hand-shaped dough, using a palette of warm beiges and rich browns." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBD7NIIlkkdbOMcslbLn18yiY2p1U22WUeXwWZs_CADhmzwpe3DmRdfXO47Wm6jQmyakyDt8_PZ_F8RWYBlAEMKZ6atcuHxijYtGNGASWtxaQ6WZsTZIO5zr7F7JpckjDeFfPBgUa8KDFS6QM1lOAzCjkJyDi9X48o1mvFimA7IqAXbBFhVSGSP3WyoZxz9YEoATD2t-iB3QZkcb4-UajQKzHv8dYzBzy1oAFRSzMTVeuFvLJuXwMcKUtsh4m0NKWrm50s5UMqzDGg"/>
+</div>
+<h4 class="font-label-lg text-primary text-center">Sea Salt Choc</h4>
+<p class="text-center text-[12px] text-on-surface-variant mb-2">Maldon salt &amp; 70% dark chips</p>
+<div class="flex justify-center">
+<span class="font-label-lg text-primary">$3.50</span>
+</div>
+</div>
+<div class="flex-none w-48 bg-surface-container-high rounded-xl p-4 snap-center border border-outline-variant/20">
+<div class="w-full aspect-square rounded-full overflow-hidden mb-3 border-2 border-primary/10">
+<img alt="Lavender Lemon" class="w-full h-full object-cover" data-alt="A delicate pale yellow lemon cookie with a hint of purple lavender buds baked into the surface. The scene is bright and airy, styled on a white stone countertop with a sprig of fresh lavender. The lighting is clean and natural, emphasizing an organic, slow-living aesthetic with soft sage and citrus tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8qq_pU4GbLQpnV9GiiS8YUaaVb8TmfcmzzcfOaZLpYCB90O6cmjgg5CZQVCv4dK7IhT8a0Lot7d6zwHfwJyM9IXlohqmASOWlk4mIMAbuiewGN31shWrdvgsEnyZ6qPZBzAkEgOCBWVrcCqnHABxU-j0_BShs1bFYzVtq-JGl69jY1A7IEgKpHozkBdDh5J7OIjKTdaDMyRV6Ycs9lNLS2eSjH55XVwtMgmqPGaOSd0deRfE_huEG4s0ke5U4RpZ4G4xFmWffxoc"/>
+</div>
+<h4 class="font-label-lg text-primary text-center">Lavender Lemon</h4>
+<p class="text-center text-[12px] text-on-surface-variant mb-2">Zesty citrus with floral notes</p>
+<div class="flex justify-center">
+<span class="font-label-lg text-primary">$3.25</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-surface-container-high border-t border-outline-variant/30 shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary/10 rounded-full px-4 py-1 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="font-label-md text-[10px] font-bold">Menu</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-label-md text-[10px]">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person_celebrate">person_celebrate</span>
+<span class="font-label-md text-[10px]">Baker</span>
+</a>
+</nav>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-margin-mobile w-14 h-14 bg-primary text-on-primary rounded-full shadow-xl flex items-center justify-center active:scale-90 transition-all z-40">
+<span class="material-symbols-outlined" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</button>
+<script>
+    document.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            if (this.querySelector('[data-icon="add"]')) {
+                const originalIcon = this.innerHTML;
+                this.innerHTML = '<span class="material-symbols-outlined">check</span>';
+                this.classList.replace('bg-primary', 'bg-secondary');
+                setTimeout(() => {
+                    this.innerHTML = originalIcon;
+                    this.classList.replace('bg-secondary', 'bg-primary');
+                }, 1000);
+            }
+        });
+    });
+</script>
+</body></html>

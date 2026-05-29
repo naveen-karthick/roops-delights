@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,wght@0,400..700;1,400..700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#476083",
+                        "primary-fixed": "#d4e3ff",
+                        "surface-container-low": "#f3f3f4",
+                        "background": "#f9f9f9",
+                        "secondary": "#595f63",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#bcc8d4",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#42474c",
+                        "surface-dim": "#dadada",
+                        "on-tertiary-fixed": "#111d26",
+                        "on-tertiary-container": "#7c8893",
+                        "on-primary-fixed-variant": "#2f486a",
+                        "surface": "#f9f9f9",
+                        "primary-container": "#001f3f",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eeeeee",
+                        "on-background": "#1a1c1c",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#001c3a",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#afc8f0",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#152029",
+                        "outline-variant": "#c4c6cf",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#6f88ad",
+                        "surface-container-high": "#e8e8e8",
+                        "on-tertiary-fixed-variant": "#3d4852",
+                        "on-secondary-container": "#5e6368",
+                        "on-secondary-fixed": "#171c20",
+                        "inverse-on-surface": "#f0f1f1",
+                        "surface-variant": "#e2e2e2",
+                        "tertiary-fixed": "#d8e4f0",
+                        "on-surface-variant": "#43474e",
+                        "secondary-container": "#dbe0e5",
+                        "outline": "#74777f",
+                        "secondary-fixed": "#dee3e8",
+                        "secondary-fixed-dim": "#c2c7cc",
+                        "inverse-surface": "#2f3131",
+                        "tertiary": "#00070e",
+                        "surface-container-highest": "#e2e2e2",
+                        "primary": "#000613",
+                        "surface-bright": "#f9f9f9",
+                        "inverse-primary": "#afc8f0",
+                        "on-surface": "#1a1c1c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "max-width": "1280px",
+                        "base": "8px",
+                        "margin-mobile": "16px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "xl": "80px",
+                        "lg": "48px",
+                        "sm": "12px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-lg": ["Literata"],
+                        "label-md": ["Hanken Grotesk"],
+                        "headline-sm": ["Literata"],
+                        "headline-lg-mobile": ["Literata"],
+                        "headline-md": ["Literata"],
+                        "headline-xl": ["Literata"],
+                        "label-lg": ["Hanken Grotesk"],
+                        "body-sm": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-lg": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f9f9f9;
+            color: #1a1c1c;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .custom-scroll-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .clay-card {
+            background: #ffffff;
+            border: 1px solid rgba(0, 31, 63, 0.1);
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-primary/10 shadow-[0_4px_20px_rgba(0,31,63,0.05)]">
+<div class="flex justify-between items-center px-margin-mobile py-4 w-full">
+<button class="text-primary hover:text-on-primary-container transition-colors duration-200 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg text-primary">Hearth &amp; Harvest</h1>
+<button class="text-primary hover:text-on-primary-container transition-colors duration-200 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="shopping_bag" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-margin-mobile max-w-lg mx-auto">
+<!-- Cart Items Section -->
+<section class="mb-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-md">Your Basket</h2>
+<div class="space-y-md">
+<!-- Cart Item 1 -->
+<div class="clay-card rounded-xl p-4 flex items-center gap-4 transition-transform active:scale-[0.98] shadow-sm">
+<div class="w-20 h-20 rounded-lg overflow-hidden bg-surface-container flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A macro shot of a freshly baked sourdough loaf with a beautifully scored crust, dusting of flour, and warm golden-brown tones. The bread sits on a rustic wooden table with natural morning light streaming from a kitchen window, creating soft shadows. The overall aesthetic is artisanal and cozy, reflecting the Hearth and Harvest brand palette of creams and browns." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMJof3jgi32aFYAh3dbVvZhoUr8FCR_oQV0rZNFI1DP4ywWYnLe3Py-ylc_RNfxmps3HNkRL-veF7cYfm3GyMdDZlO88Ul2TiwmglYTkFAwEGdSXcVqAxRfjq0lbK6sevk-QVQeUoAUEysSPCySxIBNij9us1ueQKSm5K_FlV9T3kMALVdAnF7ldVVnG9lRHxRenTlU85g4opWN9qp87-8wY2Lmx94pxuFhwUUgmv7k-CU--Qv7tL7iHAAh6P7cs1hk7Mr5_g8xEU"/>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Country Sourdough</h3>
+<p class="font-label-md text-label-md text-on-surface-variant/70 mb-2">$8.50</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center bg-surface-container-low rounded-full px-2 py-1">
+<button class="w-8 h-8 flex items-center justify-center text-primary"><span class="material-symbols-outlined" data-icon="remove">remove</span></button>
+<span class="px-3 font-label-md text-label-md text-on-surface">1</span>
+<button class="w-8 h-8 flex items-center justify-center text-primary"><span class="material-symbols-outlined" data-icon="add">add</span></button>
+</div>
+<button class="text-error/80 hover:text-error transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</div>
+</div>
+<!-- Cart Item 2 -->
+<div class="clay-card rounded-xl p-4 flex items-center gap-4 transition-transform active:scale-[0.98] shadow-sm">
+<div class="w-20 h-20 rounded-lg overflow-hidden bg-surface-container flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Two buttery, flaky croissants stacked on a piece of linen fabric in a warm, sunlit kitchen setting. The pastry's golden layers are visibly crisp, and a small sprig of rosemary sits nearby. The lighting is soft and golden, emphasizing the tactile, small-batch nature of the bakery and the earthy color scheme of the interior design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIHRHmZRVbahMpZLYUVwTYjvXqNfO155ZVC949V5MRcDM3ds3OO8DtoQ9suk9NA9yVa0l05UhawpoEgn0rfXUr6KwxdtfENnvKVadUYovJosT9cswR3rdhl1zi6nPH7iBVKVOmrruxr39Kz3SygATif6GO45AqCnCJBcPTyOJ7y1aMFqeo1-OP8gSokFaAi7XdA-d_WMPen4NY374TvYA5jzMkUnJhFfiOyUs4kmagtUCmwfa2GDrKRY01uwc6kdDxFaEiM3uUNwo"/>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Honey Croissant</h3>
+<p class="font-label-md text-label-md text-on-surface-variant/70 mb-2">$4.75</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center bg-surface-container-low rounded-full px-2 py-1">
+<button class="w-8 h-8 flex items-center justify-center text-primary"><span class="material-symbols-outlined" data-icon="remove">remove</span></button>
+<span class="px-3 font-label-md text-label-md text-on-surface">2</span>
+<button class="w-8 h-8 flex items-center justify-center text-primary"><span class="material-symbols-outlined" data-icon="add">add</span></button>
+</div>
+<button class="text-error/80 hover:text-error transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Fulfilment Method -->
+<section class="mb-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-md">How to Get It</h2>
+<div class="grid grid-cols-2 gap-sm mb-md">
+<button class="flex flex-col items-center justify-center p-4 rounded-xl border-2 border-primary bg-primary-fixed/30 text-primary transition-all" id="btn-pickup" onclick="selectMethod('pickup')">
+<span class="material-symbols-outlined mb-2" data-icon="storefront">storefront</span>
+<span class="font-label-md text-label-md">Local Pickup</span>
+</button>
+<button class="flex flex-col items-center justify-center p-4 rounded-xl border-2 border-outline-variant bg-surface-container-lowest text-on-surface-variant transition-all" id="btn-delivery" onclick="selectMethod('delivery')">
+<span class="material-symbols-outlined mb-2" data-icon="moped">moped</span>
+<span class="font-label-md text-label-md">Delivery</span>
+</button>
+</div>
+<!-- Time Slots -->
+<div class="space-y-sm">
+<p class="font-label-md text-label-md text-on-surface-variant">Available Times Today</p>
+<div class="flex gap-2 overflow-x-auto pb-2 custom-scroll-hide">
+<button class="flex-shrink-0 px-6 py-2 rounded-full border border-outline-variant bg-surface text-on-surface font-label-md text-label-md">10:30 AM</button>
+<button class="flex-shrink-0 px-6 py-2 rounded-full border border-primary bg-primary text-on-primary font-label-md text-label-md shadow-md">11:15 AM</button>
+<button class="flex-shrink-0 px-6 py-2 rounded-full border border-outline-variant bg-surface text-on-surface font-label-md text-label-md">12:00 PM</button>
+<button class="flex-shrink-0 px-6 py-2 rounded-full border border-outline-variant bg-surface text-on-surface font-label-md text-label-md">01:30 PM</button>
+</div>
+</div>
+</section>
+<!-- Order Summary -->
+<section class="mb-lg clay-card rounded-2xl p-6 shadow-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-md">Order Summary</h2>
+<div class="space-y-sm text-on-surface-variant">
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md">Subtotal</span>
+<span class="font-label-md text-label-md">$18.00</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md">Taxes</span>
+<span class="font-label-md text-label-md">$1.45</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md">Pickup Fee</span>
+<span class="font-label-md text-label-md text-on-tertiary-container font-semibold">Free</span>
+</div>
+<div class="h-px bg-outline-variant/30 my-md"></div>
+<div class="flex justify-between items-center">
+<span class="font-headline-sm text-headline-sm text-on-surface">Total</span>
+<span class="font-headline-sm text-headline-sm text-primary">$19.45</span>
+</div>
+</div>
+</section>
+<!-- Place Order Button -->
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-headline-sm text-headline-sm shadow-xl hover:bg-on-primary-fixed-variant active:scale-95 transition-all mb-xl">
+        Place Order
+    </button>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container-highest border-t border-outline-variant shadow-[0_-10px_30px_rgba(0,31,63,0.03)] rounded-t-2xl">
+<div class="flex justify-around items-center px-4 pb-6 pt-3">
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant/70 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-[10px] uppercase tracking-wider">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant/70 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="font-label-md text-[10px] uppercase tracking-wider">Menu</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-fixed/50 rounded-2xl px-5 py-2 active:scale-90 transition-all shadow-sm" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+<span class="font-label-md text-[10px] uppercase tracking-wider font-bold">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant/70 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person_celebrate">person_celebrate</span>
+<span class="font-label-md text-[10px] uppercase tracking-wider">Baker</span>
+</a>
+</div>
+</nav>
+<script>
+    function selectMethod(method) {
+        const pickup = document.getElementById('btn-pickup');
+        const delivery = document.getElementById('btn-delivery');
+        
+        if (method === 'pickup') {
+            pickup.className = 'flex flex-col items-center justify-center p-4 rounded-xl border-2 border-primary bg-primary-fixed/30 text-primary transition-all';
+            delivery.className = 'flex flex-col items-center justify-center p-4 rounded-xl border-2 border-outline-variant bg-surface-container-lowest text-on-surface-variant transition-all';
+        } else {
+            delivery.className = 'flex flex-col items-center justify-center p-4 rounded-xl border-2 border-primary bg-primary-fixed/30 text-primary transition-all';
+            pickup.className = 'flex flex-col items-center justify-center p-4 rounded-xl border-2 border-outline-variant bg-surface-container-lowest text-on-surface-variant transition-all';
+        }
+    }
+</script>
+</body></html>

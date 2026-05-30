@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import type { Product } from "@/types";
 import { formatPrice } from "@/lib/utils";
 import { useCart } from "@/context/CartContext";
+import { useCartQuantity } from "@/components/AddToCartControl";
 
 interface ProductDetailProps {
   product: Product;
@@ -13,7 +14,8 @@ interface ProductDetailProps {
 
 export function ProductDetail({ product }: ProductDetailProps) {
   const router = useRouter();
-  const { addItem } = useCart();
+  const { addItem, updateQuantity } = useCart();
+  const cartQty = useCartQuantity(product.id);
   const [quantity, setQuantity] = useState(1);
   const [giftNote, setGiftNote] = useState("");
   const [added, setAdded] = useState(false);
@@ -24,12 +26,25 @@ export function ProductDetail({ product }: ProductDetailProps) {
     setTimeout(() => setAdded(false), 1500);
   };
 
+  const handleIncrementCart = () => {
+    updateQuantity(product.id, cartQty + 1);
+  };
+
+  const handleDecrementCart = () => {
+    updateQuantity(product.id, cartQty - 1);
+  };
+
   return (
     <>
       <div className="max-content">
         <section className="relative w-full aspect-[4/5] md:aspect-[21/9] max-h-[70vh] overflow-hidden">
           <Image src={product.image} alt={product.name} fill className="object-cover" priority />
           <div className="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-background to-transparent" />
+          {cartQty > 0 && (
+            <div className="absolute top-4 right-4 bg-primary text-on-primary font-label-lg px-3 py-1.5 rounded-full shadow-md">
+              {cartQty} in cart
+            </div>
+          )}
         </section>
 
         <section className="px-margin-mobile -mt-12 relative z-10 max-w-2xl mx-auto">
@@ -114,28 +129,48 @@ export function ProductDetail({ product }: ProductDetailProps) {
       </div>
 
       {/* Bottom action bar */}
-      <footer className="fixed bottom-0 md:bottom-auto md:relative w-full bg-surface-container-high border-t border-outline-variant/30 px-margin-mobile py-4 pb-8 md:pb-4 z-50 md:mt-8">
+      <footer className="fixed bottom-0 md:bottom-auto md:relative w-full bg-surface-container-high border-t border-outline-variant/30 px-margin-mobile py-4 pb-8 md:pb-4 z-40 md:mt-8">
         <div className="max-w-2xl mx-auto flex items-center gap-4">
-          <div className="flex items-center bg-surface-container-highest rounded-full border border-outline-variant/50 px-2 py-1">
-            <button
-              type="button"
-              onClick={() => setQuantity(Math.max(1, quantity - 1))}
-              className="p-2 text-on-surface hover:scale-110 active:scale-90 transition-transform"
-            >
-              <span className="material-symbols-outlined">remove</span>
-            </button>
-            <span className="px-4 font-headline-sm min-w-[3ch] text-center">{quantity}</span>
-            <button
-              type="button"
-              onClick={() => setQuantity(quantity + 1)}
-              className="p-2 text-on-surface hover:scale-110 active:scale-90 transition-transform"
-            >
-              <span className="material-symbols-outlined">add</span>
-            </button>
-          </div>
+          {cartQty > 0 ? (
+            <div className="flex items-center bg-surface-container-highest rounded-full border border-outline-variant/50 px-2 py-1">
+              <button
+                type="button"
+                onClick={handleDecrementCart}
+                className="p-2 text-on-surface hover:scale-110 active:scale-90 transition-transform"
+              >
+                <span className="material-symbols-outlined">remove</span>
+              </button>
+              <span className="px-4 font-headline-sm min-w-[3ch] text-center">{cartQty}</span>
+              <button
+                type="button"
+                onClick={handleIncrementCart}
+                className="p-2 text-on-surface hover:scale-110 active:scale-90 transition-transform"
+              >
+                <span className="material-symbols-outlined">add</span>
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center bg-surface-container-highest rounded-full border border-outline-variant/50 px-2 py-1">
+              <button
+                type="button"
+                onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                className="p-2 text-on-surface hover:scale-110 active:scale-90 transition-transform"
+              >
+                <span className="material-symbols-outlined">remove</span>
+              </button>
+              <span className="px-4 font-headline-sm min-w-[3ch] text-center">{quantity}</span>
+              <button
+                type="button"
+                onClick={() => setQuantity(quantity + 1)}
+                className="p-2 text-on-surface hover:scale-110 active:scale-90 transition-transform"
+              >
+                <span className="material-symbols-outlined">add</span>
+              </button>
+            </div>
+          )}
           <button
             type="button"
-            onClick={handleAdd}
+            onClick={cartQty > 0 ? handleIncrementCart : handleAdd}
             className={`flex-1 font-label-lg py-4 rounded-full shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2 ${
               added
                 ? "bg-secondary text-on-secondary"
@@ -147,6 +182,8 @@ export function ProductDetail({ product }: ProductDetailProps) {
                 <span className="material-symbols-outlined">check</span>
                 Added!
               </>
+            ) : cartQty > 0 ? (
+              <>Add More • {formatPrice(product.price)}</>
             ) : (
               <>Add to Cart • {formatPrice(product.price * quantity)}</>
             )}

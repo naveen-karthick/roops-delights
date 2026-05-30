@@ -12,7 +12,9 @@
     ],
     "bakerName": "Roops",
     "currency": "GBP",
-    "currencySymbol": "£"
+    "currencySymbol": "£",
+    "heroImage": "https://lh3.googleusercontent.com/aida-public/AB6AXuAtatvAYvS_GQY7i1PS-g7inO_pMEkolM2cQvHnOI7eELhmCHPKfNZvg5Ilo2LhrdQviN05RJU8rxS7suffK76t6OXuMkumti_vj0lUJDLkHM-fOQR_tl-HZ2fOtcj1C3G-kIEN9YqraTkN1qByUXBxBPx38gVnRsposYXDmBo2oOrMGzeWASzUyz-R_OlaG7Cf4VtmyYdNTI3r3kTzoubeVTalD07Jb_IthhrUIvOBU31Mkt2aUELSdrrefaiTs9JR8yB3oJ2vzEs",
+    "heroCaption": "Handcrafted cakes, baked with love"
   },
   "categories": [
     { "id": "all", "label": "All Items", "icon": null },

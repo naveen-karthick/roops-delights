@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,8 +10,11 @@ import { formatPrice } from "@/lib/utils";
 
 export function CartDrawer() {
   const pathname = usePathname();
-  const { items, isOpen, closeCart, updateQuantity, removeItem, itemCount } = useCart();
+  const { items, isOpen, closeCart, closeCartSilently, updateQuantity, removeItem, itemCount } = useCart();
   const [products, setProducts] = useState<Product[]>([]);
+  const [mounted, setMounted] = useState(false);
+  const [slideIn, setSlideIn] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     fetch("/api/products")
@@ -19,6 +22,44 @@ export function CartDrawer() {
       .then((data) => setProducts(data.products ?? []))
       .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    if (pathname === "/cart") closeCartSilently();
+  }, [pathname, closeCartSilently]);
+
+  useEffect(() => {
+    if (isOpen) {
+      setMounted(true);
+      setSlideIn(false);
+      const frame = requestAnimationFrame(() => {
+        requestAnimationFrame(() => setSlideIn(true));
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+    setSlideIn(false);
+  }, [isOpen]);
+
+  const handleTransitionEnd = (e: React.TransitionEvent<HTMLElement>) => {
+    if (e.target !== e.currentTarget) return;
+    if (!isOpen && !slideIn) setMounted(false);
+  };
+
+  const handleBackdropClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    closeCart();
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+    if (deltaX > 80) closeCart();
+    touchStartX.current = null;
+  };
 
   const cartProducts = useMemo(() => {
     return items
@@ -40,29 +81,33 @@ export function CartDrawer() {
     0
   );
 
-  if (pathname.startsWith("/admin")) return null;
+  if (pathname.startsWith("/admin") || pathname === "/cart") return null;
+  if (!mounted) return null;
+
+  const isVisible = slideIn && isOpen;
 
   return (
     <>
-      {/* Backdrop */}
       <div
-        className={`fixed inset-0 z-[60] bg-primary-container/40 backdrop-blur-sm transition-opacity duration-300 ${
-          isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        className={`fixed top-16 left-0 right-0 bottom-0 z-[60] bg-primary-container/40 backdrop-blur-sm transition-opacity duration-300 ease-in-out ${
+          isVisible ? "opacity-100" : "opacity-0"
         }`}
-        onClick={closeCart}
-        aria-hidden={!isOpen}
+        onClick={handleBackdropClick}
+        aria-hidden={!isVisible}
       />
 
-      {/* Drawer panel */}
       <aside
-        className={`fixed top-0 right-0 z-[70] h-full w-full max-w-md bg-surface-container-lowest shadow-2xl flex flex-col transition-transform duration-300 ease-out ${
-          isOpen ? "translate-x-0" : "translate-x-full"
+        className={`fixed top-0 right-0 z-[70] h-full w-full max-w-md bg-surface-container-lowest shadow-2xl flex flex-col transform transition-transform duration-300 ease-in-out ${
+          isVisible ? "translate-x-0" : "translate-x-full"
         }`}
-        aria-hidden={!isOpen}
+        onClick={(e) => e.stopPropagation()}
+        onTransitionEnd={handleTransitionEnd}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        aria-hidden={!isVisible}
         aria-label="Shopping cart"
         role="dialog"
       >
-        {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-outline-variant/30 shrink-0">
           <div className="flex items-center gap-2">
             <span
@@ -80,7 +125,11 @@ export function CartDrawer() {
           </div>
           <button
             type="button"
-            onClick={closeCart}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              closeCart();
+            }}
             className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-surface-container-high text-on-surface-variant transition-colors active:scale-95"
             aria-label="Close cart"
           >
@@ -88,8 +137,7 @@ export function CartDrawer() {
           </button>
         </div>
 
-        {/* Items */}
-        <div className="flex-1 overflow-y-auto px-5 py-4">
+        <div className="flex-1 overflow-y-auto px-5 py-4 overscroll-contain">
           {cartProducts.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-center py-12">
               <span className="material-symbols-outlined text-5xl text-on-surface-variant/30 mb-4">
@@ -101,7 +149,10 @@ export function CartDrawer() {
               </p>
               <Link
                 href="/menu"
-                onClick={closeCart}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  closeCartSilently();
+                }}
                 className="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label-lg active:scale-95 transition-transform"
               >
                 Browse Menu
@@ -162,7 +213,6 @@ export function CartDrawer() {
           )}
         </div>
 
-        {/* Footer */}
         {cartProducts.length > 0 && (
           <div className="shrink-0 border-t border-outline-variant/30 px-5 py-4 pb-6 md:pb-4 bg-surface-container-lowest">
             <div className="flex justify-between items-center mb-4">
@@ -171,14 +221,21 @@ export function CartDrawer() {
             </div>
             <Link
               href="/cart"
-              onClick={closeCart}
+              onClick={(e) => {
+                e.stopPropagation();
+                closeCartSilently();
+              }}
               className="block w-full bg-primary text-on-primary py-3.5 rounded-xl font-label-lg text-center shadow-md hover:bg-primary-container transition-colors active:scale-[0.98]"
             >
               Proceed to Checkout
             </Link>
             <button
               type="button"
-              onClick={closeCart}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                closeCart();
+              }}
               className="block w-full mt-2 py-2 font-label-md text-on-surface-variant hover:text-primary transition-colors text-center"
             >
               Continue Shopping

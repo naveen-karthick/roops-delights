@@ -34,6 +34,8 @@ export interface SiteConfig {
   bakerName: string;
   currency: string;
   currencySymbol: string;
+  heroImage?: string;
+  heroCaption?: string;
 }
 
 export interface CartItem {

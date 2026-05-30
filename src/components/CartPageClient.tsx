@@ -15,7 +15,7 @@ interface CartPageProps {
 
 export function CartPageClient({ products, whatsappNumber }: CartPageProps) {
   const router = useRouter();
-  const { items, updateQuantity, removeItem, clearCart } = useCart();
+  const { items, updateQuantity, removeItem, clearCart, hydrated } = useCart();
   const [deliveryMethod, setDeliveryMethod] = useState<"pickup" | "delivery">("pickup");
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
@@ -24,6 +24,9 @@ export function CartPageClient({ products, whatsappNumber }: CartPageProps) {
   const [notes, setNotes] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [itemsExpanded, setItemsExpanded] = useState(false);
+
+  const PREVIEW_COUNT = 2;
 
   const cartProducts = useMemo(() => {
     return items
@@ -97,6 +100,14 @@ export function CartPageClient({ products, whatsappNumber }: CartPageProps) {
     }
   };
 
+  if (!hydrated) {
+    return (
+      <div className="max-content px-margin-mobile max-w-2xl mx-auto py-16 text-center">
+        <p className="font-body-md text-on-surface-variant">Loading your basket...</p>
+      </div>
+    );
+  }
+
   if (cartProducts.length === 0) {
     return (
       <div className="max-content px-margin-mobile text-center py-16">
@@ -119,51 +130,83 @@ export function CartPageClient({ products, whatsappNumber }: CartPageProps) {
 
   return (
     <div className="max-content px-margin-mobile max-w-2xl mx-auto">
-      <h1 className="font-headline-md text-on-surface mb-6">Your Basket</h1>
+      <h1 className="font-headline-md text-on-surface mb-6">Checkout</h1>
 
-      <section className="mb-8 space-y-4">
-        {cartProducts.map(({ product, quantity, productId }) => (
-          <div
-            key={productId}
-            className="clay-card rounded-xl p-4 flex items-center gap-4 shadow-sm"
-          >
-            <div className="w-20 h-20 rounded-lg overflow-hidden bg-surface-container relative shrink-0">
-              <Image src={product.image} alt={product.name} fill className="object-cover" />
-            </div>
-            <div className="flex-grow min-w-0">
-              <h3 className="font-headline-sm text-on-surface truncate">{product.name}</h3>
-              <p className="font-label-md text-on-surface-variant/70 mb-2">
-                {formatPrice(product.price)}
-              </p>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center bg-surface-container-low rounded-full px-2 py-1">
-                  <button
-                    type="button"
-                    onClick={() => updateQuantity(productId, quantity - 1)}
-                    className="w-8 h-8 flex items-center justify-center text-primary"
-                  >
-                    <span className="material-symbols-outlined">remove</span>
-                  </button>
-                  <span className="px-3 font-label-md">{quantity}</span>
-                  <button
-                    type="button"
-                    onClick={() => updateQuantity(productId, quantity + 1)}
-                    className="w-8 h-8 flex items-center justify-center text-primary"
-                  >
-                    <span className="material-symbols-outlined">add</span>
-                  </button>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => removeItem(productId)}
-                  className="text-error/80 hover:text-error transition-colors"
-                >
-                  <span className="material-symbols-outlined">delete</span>
-                </button>
-              </div>
-            </div>
+      <section className="mb-8">
+        <div className="clay-card rounded-xl overflow-hidden shadow-sm">
+          <div className="px-4 pt-4 pb-2 flex items-center justify-between">
+            <h2 className="font-headline-sm text-on-surface">
+              Your Order ({cartProducts.length} item{cartProducts.length !== 1 ? "s" : ""})
+            </h2>
+            <span className="font-label-lg text-primary">{formatPrice(subtotal)}</span>
           </div>
-        ))}
+
+          <div className="px-4 pb-2 space-y-2">
+            {(itemsExpanded ? cartProducts : cartProducts.slice(0, PREVIEW_COUNT)).map(
+              ({ product, quantity, productId }) => (
+                <div
+                  key={productId}
+                  className="flex items-center gap-3 py-2 border-b border-outline-variant/15 last:border-0"
+                >
+                  <div className="w-12 h-12 rounded-lg overflow-hidden bg-surface-container relative shrink-0">
+                    <Image src={product.image} alt={product.name} fill className="object-cover" />
+                  </div>
+                  <div className="flex-grow min-w-0">
+                    <h3 className="font-label-lg text-on-surface truncate text-sm">
+                      {product.name}
+                    </h3>
+                    <p className="font-label-md text-on-surface-variant/70 text-[11px]">
+                      {quantity} × {formatPrice(product.price)}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex items-center bg-surface-container-low rounded-full px-1">
+                      <button
+                        type="button"
+                        onClick={() => updateQuantity(productId, quantity - 1)}
+                        className="w-6 h-6 flex items-center justify-center text-primary"
+                      >
+                        <span className="material-symbols-outlined text-[16px]">remove</span>
+                      </button>
+                      <span className="px-1.5 font-label-md text-[11px] min-w-[1rem] text-center">
+                        {quantity}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => updateQuantity(productId, quantity + 1)}
+                        className="w-6 h-6 flex items-center justify-center text-primary"
+                      >
+                        <span className="material-symbols-outlined text-[16px]">add</span>
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => removeItem(productId)}
+                      className="text-error/70 hover:text-error transition-colors"
+                    >
+                      <span className="material-symbols-outlined text-[18px]">delete</span>
+                    </button>
+                  </div>
+                </div>
+              )
+            )}
+          </div>
+
+          {cartProducts.length > PREVIEW_COUNT && (
+            <button
+              type="button"
+              onClick={() => setItemsExpanded((prev) => !prev)}
+              className="w-full flex items-center justify-center gap-1.5 py-3 border-t border-outline-variant/20 text-primary font-label-lg hover:bg-surface-container-low transition-colors"
+            >
+              <span className="material-symbols-outlined text-[20px] transition-transform duration-200" style={{ transform: itemsExpanded ? "rotate(180deg)" : "rotate(0deg)" }}>
+                expand_more
+              </span>
+              {itemsExpanded
+                ? "Show less"
+                : `Show ${cartProducts.length - PREVIEW_COUNT} more item${cartProducts.length - PREVIEW_COUNT !== 1 ? "s" : ""}`}
+            </button>
+          )}
+        </div>
       </section>
 
       {/* Delivery method - no time slots */}
@@ -212,21 +255,21 @@ export function CartPageClient({ products, whatsappNumber }: CartPageProps) {
           placeholder="Full name *"
           value={customerName}
           onChange={(e) => setCustomerName(e.target.value)}
-          className="w-full bg-surface-container-low border border-outline-variant rounded-lg py-3 px-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none"
+          className="w-full bg-surface-container-low border border-outline-variant rounded-lg py-3 px-4 text-base focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none"
         />
         <input
           type="tel"
           placeholder="Phone number *"
           value={customerPhone}
           onChange={(e) => setCustomerPhone(e.target.value)}
-          className="w-full bg-surface-container-low border border-outline-variant rounded-lg py-3 px-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none"
+          className="w-full bg-surface-container-low border border-outline-variant rounded-lg py-3 px-4 text-base focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none"
         />
         <input
           type="email"
           placeholder="Email (optional)"
           value={customerEmail}
           onChange={(e) => setCustomerEmail(e.target.value)}
-          className="w-full bg-surface-container-low border border-outline-variant rounded-lg py-3 px-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none"
+          className="w-full bg-surface-container-low border border-outline-variant rounded-lg py-3 px-4 text-base focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none"
         />
         {deliveryMethod === "delivery" && (
           <textarea
@@ -234,7 +277,7 @@ export function CartPageClient({ products, whatsappNumber }: CartPageProps) {
             value={deliveryAddress}
             onChange={(e) => setDeliveryAddress(e.target.value)}
             rows={3}
-            className="w-full bg-surface-container-low border border-outline-variant rounded-lg py-3 px-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none resize-none"
+            className="w-full bg-surface-container-low border border-outline-variant rounded-lg py-3 px-4 text-base focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none resize-none"
           />
         )}
         <textarea
@@ -242,7 +285,7 @@ export function CartPageClient({ products, whatsappNumber }: CartPageProps) {
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           rows={2}
-          className="w-full bg-surface-container-low border border-outline-variant rounded-lg py-3 px-4 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none resize-none"
+          className="w-full bg-surface-container-low border border-outline-variant rounded-lg py-3 px-4 text-base focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none resize-none"
         />
       </section>
 
@@ -283,7 +326,7 @@ export function CartPageClient({ products, whatsappNumber }: CartPageProps) {
         type="button"
         onClick={handlePlaceOrder}
         disabled={loading}
-        className="w-full bg-primary text-on-primary py-4 rounded-xl font-headline-sm shadow-xl hover:bg-primary-container transition-colors active:scale-[0.98] disabled:opacity-60 mb-8"
+        className="w-full bg-primary text-on-primary py-4 rounded-xl font-headline-sm shadow-xl hover:bg-primary-container transition-colors active:scale-[0.98] disabled:opacity-60 mb-24 md:mb-8"
       >
         {loading ? "Placing Order..." : "Place Order"}
       </button>

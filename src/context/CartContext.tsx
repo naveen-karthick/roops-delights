@@ -6,6 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -15,15 +16,18 @@ interface CartContextValue {
   items: CartItem[];
   itemCount: number;
   subtotal: number;
+  hydrated: boolean;
   isOpen: boolean;
   openCart: () => void;
   closeCart: () => void;
+  closeCartSilently: () => void;
   toggleCart: () => void;
   addItem: (productId: string, quantity?: number, giftNote?: string) => void;
   removeItem: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
   updateGiftNote: (productId: string, giftNote: string) => void;
   clearCart: () => void;
+  getItemQuantity: (productId: string) => number;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -34,6 +38,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [hydrated, setHydrated] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const historyPushedRef = useRef(false);
 
   useEffect(() => {
     try {
@@ -50,22 +55,79 @@ export function CartProvider({ children }: { children: ReactNode }) {
     localStorage.setItem(CART_KEY, JSON.stringify(items));
   }, [items, hydrated]);
 
+  const closeCartSilently = useCallback(() => {
+    setIsOpen(false);
+    if (historyPushedRef.current) {
+      historyPushedRef.current = false;
+      // Replace instead of back — avoids iOS navigating away from checkout
+      window.history.replaceState(null, "");
+    }
+  }, []);
+
+  const closeCart = useCallback(() => {
+    setIsOpen(false);
+    if (historyPushedRef.current) {
+      historyPushedRef.current = false;
+      window.history.back();
+    }
+  }, []);
+
+  const openCart = useCallback(() => {
+    setIsOpen(true);
+    if (!historyPushedRef.current) {
+      window.history.pushState({ cartDrawer: true }, "");
+      historyPushedRef.current = true;
+    }
+  }, []);
+
+  const toggleCart = useCallback(() => {
+    setIsOpen((prev) => {
+      if (prev) {
+        if (historyPushedRef.current) {
+          historyPushedRef.current = false;
+          window.history.back();
+        }
+        return false;
+      }
+      if (!historyPushedRef.current) {
+        window.history.pushState({ cartDrawer: true }, "");
+        historyPushedRef.current = true;
+      }
+      return true;
+    });
+  }, []);
+
   useEffect(() => {
-    if (!isOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsOpen(false);
+    const onPopState = () => {
+      if (historyPushedRef.current) {
+        historyPushedRef.current = false;
+        setIsOpen(false);
+      }
     };
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  // Ensure body scroll is restored when drawer closes (iOS fix)
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
     return () => {
       document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKeyDown);
     };
   }, [isOpen]);
 
-  const openCart = useCallback(() => setIsOpen(true), []);
-  const closeCart = useCallback(() => setIsOpen(false), []);
-  const toggleCart = useCallback(() => setIsOpen((prev) => !prev), []);
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeCart();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, closeCart]);
 
   const addItem = useCallback(
     (productId: string, quantity = 1, giftNote?: string) => {
@@ -84,9 +146,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
         }
         return [...prev, { productId, quantity, giftNote }];
       });
-      setIsOpen(true);
+      openCart();
     },
-    []
+    [openCart]
+  );
+
+  const getItemQuantity = useCallback(
+    (productId: string) => items.find((i) => i.productId === productId)?.quantity ?? 0,
+    [items]
   );
 
   const removeItem = useCallback((productId: string) => {
@@ -126,29 +193,35 @@ export function CartProvider({ children }: { children: ReactNode }) {
       items,
       itemCount,
       subtotal,
+      hydrated,
       isOpen,
       openCart,
       closeCart,
+      closeCartSilently,
       toggleCart,
       addItem,
       removeItem,
       updateQuantity,
       updateGiftNote,
       clearCart,
+      getItemQuantity,
     }),
     [
       items,
       itemCount,
       subtotal,
+      hydrated,
       isOpen,
       openCart,
       closeCart,
+      closeCartSilently,
       toggleCart,
       addItem,
       removeItem,
       updateQuantity,
       updateGiftNote,
       clearCart,
+      getItemQuantity,
     ]
   );
 

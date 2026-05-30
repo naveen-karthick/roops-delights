@@ -6,63 +6,50 @@ import { ProductCard } from "@/components/ProductCard";
 export default function HomePage() {
   const site = getSiteConfig();
   const featured = getFeaturedProducts().slice(0, 3);
+  const heroImage =
+    site.heroImage ??
+    featured.find((p) => p.category === "cakes")?.image ??
+    featured[0]?.image ??
+    "/logo.png";
 
   return (
     <div className="max-content">
-      {/* Hero */}
-      <section className="px-margin-mobile py-8 md:py-16">
-        <div className="flex flex-col md:flex-row items-center gap-8 md:gap-16">
-          <div className="flex flex-col items-center md:items-start text-center md:text-left flex-1">
-            <Image
-              src="/logo.png"
-              alt="Roops Delights"
-              width={160}
-              height={160}
-              className="mb-6"
-              priority
-            />
-            <h1 className="font-script text-5xl md:text-6xl text-primary mb-2">
+      {/* Hero — full-width cake image */}
+      <section className="relative w-full overflow-hidden">
+        <div className="relative h-[62vh] min-h-[420px] max-h-[640px] w-full">
+          <Image
+            src={heroImage}
+            alt="Beautiful handcrafted cake from Roops Delights"
+            fill
+            className="object-cover object-center"
+            priority
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-primary-container/90 via-primary-container/35 to-black/10" />
+          <div className="absolute inset-0 flex flex-col items-center justify-end px-margin-mobile pb-10 md:pb-14 text-center">
+            <h1 className="font-script text-5xl md:text-6xl text-white mb-2 drop-shadow-sm">
               {site.name}
             </h1>
-            <p className="font-label-lg text-on-surface-variant uppercase tracking-widest mb-4">
+            <p className="font-label-lg text-white/90 uppercase tracking-widest mb-3">
               {site.tagline}
             </p>
-            <p className="font-body-md text-on-surface-variant max-w-md mb-8">
-              Artisan home-baked delights crafted with love. Browse our menu, place your order,
-              and track it easily through WhatsApp.
+            <p className="font-body-md text-white/80 max-w-md mb-8">
+              {site.heroCaption ??
+                "Artisan home-baked delights crafted with love. Order online and track via WhatsApp."}
             </p>
             <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
               <Link
                 href="/menu"
-                className="bg-primary text-on-primary px-8 py-3 rounded-xl font-label-lg text-center shadow-md hover:bg-primary-container transition-colors active:scale-95"
+                className="bg-white text-primary px-8 py-3 rounded-xl font-label-lg text-center shadow-lg hover:bg-primary-fixed transition-colors active:scale-95"
               >
                 Browse Menu
               </Link>
               <Link
                 href="/about"
-                className="border-2 border-primary text-primary px-8 py-3 rounded-xl font-label-lg text-center hover:bg-primary-fixed/30 transition-colors active:scale-95"
+                className="border-2 border-white/80 text-white px-8 py-3 rounded-xl font-label-lg text-center hover:bg-white/10 transition-colors active:scale-95"
               >
                 Our Story
               </Link>
-            </div>
-          </div>
-
-          <div className="flex-1 w-full">
-            <div className="relative aspect-[4/5] max-w-md mx-auto rounded-xl overflow-hidden shadow-lg">
-              <Image
-                src={featured[0]?.image || "/logo.png"}
-                alt="Featured bake"
-                fill
-                className="object-cover"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary-container/60 to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 text-on-primary">
-                <p className="font-label-lg uppercase tracking-widest text-primary-fixed mb-1">
-                  Featured
-                </p>
-                <h2 className="font-headline-md">{featured[0]?.name}</h2>
-              </div>
             </div>
           </div>
         </div>

@@ -1,11 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/types";
 import { formatPrice } from "@/lib/utils";
-import { useCart } from "@/context/CartContext";
+import { AddToCartControl } from "@/components/AddToCartControl";
 
 interface ProductCardProps {
   product: Product;
@@ -13,17 +12,6 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, variant = "default" }: ProductCardProps) {
-  const { addItem } = useCart();
-  const [added, setAdded] = useState(false);
-
-  const handleAdd = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    addItem(product.id);
-    setAdded(true);
-    setTimeout(() => setAdded(false), 1000);
-  };
-
   if (variant === "horizontal") {
     return (
       <Link
@@ -50,14 +38,7 @@ export function ProductCard({ product, variant = "default" }: ProductCardProps) 
           </p>
           <div className="flex justify-between items-center">
             <span className="font-label-lg text-primary">{formatPrice(product.price)}</span>
-            <button
-              type="button"
-              onClick={handleAdd}
-              className="text-primary flex items-center gap-1 font-label-lg"
-            >
-              <span className="material-symbols-outlined text-[20px]">add_circle</span>
-              Add
-            </button>
+            <AddToCartControl productId={product.id} variant="pill" />
           </div>
         </div>
       </Link>
@@ -66,21 +47,23 @@ export function ProductCard({ product, variant = "default" }: ProductCardProps) 
 
   if (variant === "compact") {
     return (
-      <Link
-        href={`/menu/${product.id}`}
-        className="flex-none w-48 bg-surface-container-high rounded-xl p-4 snap-center border border-outline-variant/20"
-      >
-        <div className="w-full aspect-square rounded-full overflow-hidden mb-3 border-2 border-primary/10 relative">
-          <Image src={product.image} alt={product.name} fill className="object-cover" />
-        </div>
-        <h4 className="font-label-lg text-primary text-center">{product.name}</h4>
-        <p className="text-center text-[12px] text-on-surface-variant mb-2 line-clamp-2">
-          {product.description}
-        </p>
+      <div className="flex-none w-48 bg-surface-container-high rounded-xl p-4 snap-center border border-outline-variant/20 relative">
+        <Link href={`/menu/${product.id}`} className="block">
+          <div className="w-full aspect-square rounded-full overflow-hidden mb-3 border-2 border-primary/10 relative">
+            <Image src={product.image} alt={product.name} fill className="object-cover" />
+          </div>
+          <h4 className="font-label-lg text-primary text-center">{product.name}</h4>
+          <p className="text-center text-[12px] text-on-surface-variant mb-2 line-clamp-2">
+            {product.description}
+          </p>
+          <div className="flex justify-center mb-3">
+            <span className="font-label-lg text-primary">{formatPrice(product.price)}</span>
+          </div>
+        </Link>
         <div className="flex justify-center">
-          <span className="font-label-lg text-primary">{formatPrice(product.price)}</span>
+          <AddToCartControl productId={product.id} variant="icon" />
         </div>
-      </Link>
+      </div>
     );
   }
 
@@ -112,16 +95,7 @@ export function ProductCard({ product, variant = "default" }: ProductCardProps) 
         </p>
         <div className="w-full flex items-center justify-between mt-auto">
           <span className="font-headline-sm text-primary">{formatPrice(product.price)}</span>
-          <button
-            type="button"
-            onClick={handleAdd}
-            className={`w-10 h-10 rounded-full flex items-center justify-center shadow-md transition-all active:scale-90 ${
-              added ? "bg-secondary text-on-secondary" : "bg-primary text-on-primary"
-            }`}
-            aria-label={`Add ${product.name} to cart`}
-          >
-            <span className="material-symbols-outlined">{added ? "check" : "add"}</span>
-          </button>
+          <AddToCartControl productId={product.id} variant="icon" />
         </div>
       </div>
     </Link>
